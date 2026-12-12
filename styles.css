@@ -25,6 +25,7 @@ body {
   color: var(--text);
   background: var(--bg-page);
   line-height: 1.6;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, h4, .logo {
@@ -887,24 +888,140 @@ a.contact-item:hover { border-color: var(--primary); }
 }
 
 @media (max-width: 768px) {
+  .container { padding: 0 18px; }
   .top-bar-right, .header-cta { display: none; }
-  .mobile-toggle { display: flex; }
+  .mobile-toggle { display: flex; padding: 6px 2px; }
+
+  /* Compact Mobile Header */
+  .header-inner { height: 64px; gap: 10px; }
+  .logo { font-size: 19px; gap: 8px; }
+  .logo-mark { width: 32px; height: 32px; font-size: 16px; }
+  .header-actions { gap: 10px; }
+  .lang-btn { padding: 6px 10px; font-size: 12px; gap: 5px; }
+
   .nav {
     position: absolute;
-    top: 80px;
+    top: 64px;
     left: 0;
     right: 0;
     background: var(--white);
     flex-direction: column;
-    padding: 20px 24px;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 20px 24px;
     border-bottom: 1px solid var(--border);
     display: none;
     box-shadow: var(--shadow-lg);
   }
-  .nav a { color: var(--ink) !important; }
+  .nav a { color: var(--ink) !important; font-size: 16px; width: 100%; }
   .nav.open { display: flex; }
+
+  /* Mobile Hero Slider */
   .slider-arrow { display: none; }
-  .hero-slider { height: 76vh; min-height: 500px; }
-  .photo-grid, .cases-grid, .timeline, .form-row { grid-template-columns: 1fr; }
-  .tier-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .hero-slider { height: 78vh; min-height: 480px; max-height: 620px; }
+  .slide-inner { padding: 56px 20px 24px; }
+  .anim-title {
+    font-size: 28px;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    margin-bottom: 14px;
+  }
+  .anim-subtitle {
+    font-size: 15px;
+    line-height: 1.55;
+    margin-bottom: 26px;
+  }
+  .btn-pill {
+    padding: 13px 28px;
+    font-size: 15px;
+  }
+  .slider-dots { bottom: 18px; }
+
+  /* Metrics Strip 2x2 */
+  .metrics-strip { padding: 22px 0; }
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 16px 12px; }
+  .metric-box strong { font-size: 20px; }
+  .metric-box span { font-size: 12px; }
+
+  /* Sections & Typography */
+  .section { padding: 56px 0; }
+  .section-header { margin-bottom: 34px; }
+  .section-header h2,
+  .section-header-split h2,
+  .pricing-left h2,
+  .quote-info h2 { font-size: 26px; }
+  .section-header p,
+  .section-header-split p,
+  .pricing-left p,
+  .quote-info > p { font-size: 14px; }
+  .section-header-split { margin-bottom: 28px; gap: 12px; }
+
+  /* Photo Gallery */
+  .photo-grid { grid-template-columns: 1fr; gap: 16px; }
+  .photo-card { height: 230px; border-radius: 14px; }
+  .photo-overlay { padding: 20px; }
+  .photo-overlay h3 { font-size: 18px; }
+  .photo-overlay p { font-size: 13px; }
+
+  /* Zig-Zag Rows */
+  .zigzag-row { gap: 24px; margin-bottom: 44px; }
+  .zigzag-media img { height: 220px; }
+  .zigzag-content h3 { font-size: 22px; }
+  .zigzag-content > p { font-size: 14px; margin-bottom: 16px; }
+  .feature-bullets li { font-size: 14px; }
+
+  /* Timeline as clean left-aligned cards on mobile */
+  .timeline { grid-template-columns: 1fr; gap: 14px; }
+  .timeline-step {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: 14px;
+    text-align: left;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    align-items: start;
+  }
+  .tl-num {
+    grid-row: span 2;
+    width: 42px;
+    height: 42px;
+    font-size: 15px;
+    margin-bottom: 0;
+  }
+  .timeline-step h3 { font-size: 16px; margin-bottom: 4px; }
+  .timeline-step p { font-size: 13px; }
+
+  /* Pricing */
+  .pricing-split { gap: 32px; }
+  .pricing-promise { gap: 20px; padding: 16px 0; margin-bottom: 24px; }
+  .promise-item strong { font-size: 24px; }
+  .tier-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 20px;
+  }
+  .tier-rate { font-size: 24px; min-width: auto; }
+  .tier-info h4 { font-size: 16px; }
+  .tier-info p { font-size: 13px; }
+
+  /* Cases & Contact */
+  .cases-grid { grid-template-columns: 1fr; gap: 18px; }
+  .case-card { padding: 22px; }
+  .case-quote { font-size: 14px; }
+  .quote-grid { gap: 32px; }
+  .quote-form { padding: 22px 18px; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+
+  /* Footer & Floating WhatsApp */
+  .footer { padding-top: 44px; }
+  .footer-inner { gap: 28px; padding-bottom: 32px; }
+  .floating-wa {
+    right: 16px;
+    bottom: 16px;
+    padding: 11px 16px;
+    font-size: 13px;
+  }
 }
