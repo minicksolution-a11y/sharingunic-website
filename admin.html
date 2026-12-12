@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Sharingunic 网站日常维护后台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1d63b8;
+      --primary-hover: #164e96;
+      --primary-soft: #eaf3fc;
+      --accent: #f08a24;
+      --accent-soft: #fff4e8;
+      --success: #16a34a;
+      --success-soft: #ecfdf5;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --bg-page: #f5f8fc;
+      --white: #ffffff;
+      --ink: #162436;
+      --text: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow-sm: 0 4px 14px rgba(22, 36, 54, 0.05);
+      --shadow-md: 0 12px 30px rgba(22, 36, 54, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg-page);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 2px 10px rgba(22, 36, 54, 0.03);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), #2f80ed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .brand-tag {
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      text-decoration: none;
+    }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: 0 6px 16px rgba(29, 99, 184, 0.25);
+    }
+    .btn-outline {
+      background: var(--white);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+    }
+    .btn-ghost:hover {
+      background: var(--bg-page);
+      color: var(--ink);
+    }
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    /* Main Layout */
+    .layout {
+      max-width: 1280px;
+      margin: 24px auto 60px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 92px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      margin-bottom: 4px;
+    }
+    .nav-item:hover {
+      background: var(--bg-page);
+      color: var(--ink);
+    }
+    .nav-item.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .sidebar-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 12px 6px;
+    }
+    .sidebar-tip {
+      padding: 10px 12px;
+      background: var(--bg-page);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .sidebar-tip strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+      margin-right: 6px;
+    }
+    .status-dot.connected {
+      background: var(--success);
+    }
+
+    /* Content Panel */
+    .panel {
+      display: none;
+    }
+    .panel.active {
+      display: block;
+    }
+    .panel-header {
+      margin-bottom: 20px;
+    }
+    .panel-header h1 {
+      font-size: 22px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .panel-header p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-subtitle {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .form-grid-1 {
+      grid-template-columns: 1fr;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field.full {
+      grid-column: 1 / -1;
+    }
+    .field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .field label code {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-page);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="password"],
+    .field input[type="url"],
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+      font-family: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .field textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 99, 184, 0.12);
+    }
+    .field-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Language Tabs */
+    .lang-tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--white);
+      padding: 8px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 78px;
+      z-index: 20;
+      box-shadow: var(--shadow-sm);
+    }
+    .lang-tab {
+      flex: 1;
+      min-width: 110px;
+      padding: 9px 14px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .lang-tab:hover {
+      background: var(--bg-page);
+    }
+    .lang-tab.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Image Manager Grid */
+    .img-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .img-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+    .img-preview {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #e2e8f0;
+      position: relative;
+      overflow: hidden;
+    }
+    .img-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .img-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(22, 36, 54, 0.78);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+    }
+    .img-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .img-body label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .img-body input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .img-body input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 36, 54, 0.48);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal {
+      background: var(--white);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-header h2 {
+      font-size: 17px;
+      color: var(--ink);
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1;
+    }
+    .modal-body {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-page);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Toast / Banner */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      max-width: 420px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      z-index: 200;
+      display: none;
+      line-height: 1.5;
+    }
+    .toast.show { display: block; }
+    .toast.success { background: var(--success); }
+    .toast.error { background: var(--danger); }
+
+    .alert-box {
+      padding: 12px 15px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.6;
+      background: var(--primary-soft);
+      color: #164e96;
+      border: 1px solid #cfe2f7;
+    }
+    .alert-box a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .change-badge {
+      display: none;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: #c2650c;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .change-badge.visible {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 0 16px;
+      }
+      .sidebar {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .nav-item {
+        width: auto;
+        flex: 1;
+        justify-content: center;
+        margin-bottom: 0;
+      }
+      .sidebar-divider, .sidebar-tip {
+        display: none;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar {
+        height: auto;
+        padding: 12px 16px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .topbar-actions {
+        justify-content: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <a href="index.html" target="_blank" class="brand" title="点击在新标签页预览线上官网">
+      <span class="brand-mark">S</span>
+      <span>Sharingunic</span>
+      <span class="brand-tag">日常维护后台</span>
+    </a>
+
+    <div class="topbar-actions">
+      <span class="change-badge" id="unsavedBadge">● 有未发布修改</span>
+      <button type="button" class="btn btn-outline btn-sm" id="btnSettings">⚙️ 发布设置</button>
+      <button type="button" class="btn btn-outline btn-sm" id="btnDownload">⬇️ 下载配置文件（备用）</button>
+      <button type="button" class="btn btn-primary" id="btnPublish">🚀 一键发布到线上网站</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <button type="button" class="nav-item active" data-panel="basic">🏢 基础信息与联系方式</button>
+      <button type="button" class="nav-item" data-panel="i18n">🌐 多语言文案管理</button>
+      <button type="button" class="nav-item" data-panel="images">🖼️ 官网图片管理</button>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-tip">
+        <strong>发布状态</strong>
+        <div id="tokenStatusText"><span class="status-dot" id="tokenDot"></span>未配置 GitHub Token</div>
+        <div style="margin-top:8px;">
+          修改完成后点击右上角 <strong>一键发布</strong>，约 1 分钟后 <a href="https://sharingunic.com" target="_blank" style="color:var(--primary);">sharingunic.com</a> 自动更新。
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Panels -->
+    <main>
+      <!-- Panel 1: Basic Info & Contact -->
+      <section class="panel active" id="panel-basic">
+        <div class="panel-header">
+          <h1>基础信息与联系方式</h1>
+          <p>修改品牌名称、联系邮箱和 WhatsApp 号码。发布时将自动同步更新官网页面与表单跳转链接。</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>全局联系配置</span>
+            <span class="card-subtitle">同步影响顶部栏、联系板块、页脚与悬浮按钮</span>
+          </div>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="cfgBrand">品牌名称 <code>Brand Name</code></label>
+              <input type="text" id="cfgBrand" value="Sharingunic" placeholder="例如：Sharingunic" />
+            </div>
+            <div class="field">
+              <label for="cfgEmail">联系邮箱 <code>Email</code></label>
+              <input type="email" id="cfgEmail" value="info@sharingunic.com" placeholder="info@sharingunic.com" />
+              <span class="field-hint">用于接收客户询盘与页面展示</span>
+            </div>
+            <div class="field">
+              <label for="cfgWhatsapp">WhatsApp 号码（纯数字，含国家区号）<code>WhatsApp</code></label>
+              <input type="text" id="cfgWhatsapp" value="8618257088051" placeholder="8618257088051" />
+              <span class="field-hint">不带 + 号和空格，例如：8618257088051</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert-box">
+          💡 <strong>提示：</strong>如果您只需临时备份或交给技术人员手动上传，点击右上角 <strong>“下载配置文件（备用）”</strong> 即可导出最新的 <code>i18n.js</code>；配置 GitHub Token 后可直接 <strong>“一键发布到线上网站”</strong>，自动更新 <code>i18n.js</code>、<code>index.html</code> 与 <code>main.js</code>。
+        </div>
+      </section>
+
+      <!-- Panel 2: Multi-language Copywriting -->
+      <section class="panel" id="panel-i18n">
+        <div class="panel-header">
+          <h1>多语言文案管理（EN / ES / IT / 中文）</h1>
+          <p>自动读取当前 <code>i18n.js</code> 内容。切换下方语言标签即可分别编辑各语种的核心文案。</p>
+        </div>
+
+        <div class="lang-tabs" id="langTabs">
+          <button type="button" class="lang-tab active" data-lang="en">🇺🇸 English (EN)</button>
+          <button type="button" class="lang-tab" data-lang="es">🇪🇸 Español (ES)</button>
+          <button type="button" class="lang-tab" data-lang="it">🇮🇹 Italiano (IT)</button>
+          <button type="button" class="lang-tab" data-lang="zh">🇨🇳 中文 (ZH)</button>
+        </div>
+
+        <div id="i18nFormContainer"></div>
+      </section>
+
+      <!-- Panel 3: Image Management -->
+      <section class="panel" id="panel-images">
+        <div class="panel-header">
+          <h1>官网图片管理</h1>
+          <p>粘贴新的图片链接（或本地相对路径如 <code>images/banner-1.jpg</code>），即可实时预览效果。</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>首屏轮播大图（3 张）</span>
+            <span class="card-subtitle">建议横向宽图 1920 × 900</span>
+          </div>
+          <div class="img-grid" id="sliderImgGrid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>6 大核心产品品类图</span>
+            <span class="card-subtitle">建议尺寸 800 × 600</span>
+          </div>
+          <div class="img-grid" id="categoryImgGrid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- GitHub Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>⚙️ GitHub 一键发布设置</h2>
+        <button type="button" class="modal-close" id="closeSettings">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-box">
+          Token 仅保存在您当前浏览器的本地存储（<code>localStorage</code>）中，不会上传到任何第三方服务器。<br />
+          如何获取？打开 <a href="https://github.com/settings/tokens/new?scopes=repo&description=Sharingunic-Admin" target="_blank" rel="noopener">GitHub Token 创建页面</a>，勾选 <strong>repo</strong> 权限并生成复制即可。
+        </div>
+        <div class="field">
+          <label for="ghRepo">GitHub 仓库（owner/repo）</label>
+          <input type="text" id="ghRepo" value="minicksolution-a11y/sharingunic-website" />
+        </div>
+        <div class="field">
+          <label for="ghBranch">发布分支</label>
+          <input type="text" id="ghBranch" value="main" />
+        </div>
+        <div class="field">
+          <label for="ghToken">GitHub Personal Access Token</label>
+          <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost btn-sm" id="btnClearToken">清除 Token</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCancelSettings">取消</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnSaveSettings">保存设置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Load existing site translations -->
+  <script src="i18n.js"></script>
+  <script>
+    (function () {
+      // 1. State initialization
+      const DEFAULT_REPO = 'minicksolution-a11y/sharingunic-website';
+      const DEFAULT_BRANCH = 'main';
+
+      const state = {
+        currentLang: 'en',
+        hasChanges: false,
+        originalContact: {
+          brand: 'Sharingunic',
+          email: 'info@sharingunic.com',
+          whatsapp: '8618257088051'
+        },
+        contact: {
+          brand: 'Sharingunic',
+          email: 'info@sharingunic.com',
+          whatsapp: '8618257088051'
+        },
+        translations: typeof TRANSLATIONS !== 'undefined'
+          ? JSON.parse(JSON.stringify(TRANSLATIONS))
+          : { en: {}, es: {}, it: {}, zh: {} },
+        sliderImages: [
+          { label: '轮播图 1（主视觉）', url: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=85' },
+          { label: '轮播图 2（时尚配饰与玩具）', url: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1920&q=85' },
+          { label: '轮播图 3（质检与全球发货）', url: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=85' }
+        ],
+        categoryImages: [
+          { label: '品类 1：围巾与披肩', alt: 'Scarves and Shawls', url: 'https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=800&q=80' },
+          { label: '品类 2：帽子与帽饰', alt: 'Hats and Caps', url: 'https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=800&q=80' },
+          { label: '品类 3：手套与冬季配饰', alt: 'Gloves and Winter Gear', url: 'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=800&q=80' },
+          { label: '品类 4：时尚饰品与配件', alt: 'Fashion Jewelry', url: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80' },
+          { label: '品类 5：玩具与节庆礼品', alt: 'Toys and Seasonal Gifts', url: 'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=800&q=80' },
+          { label: '品类 6：其他义乌商品', alt: 'Other Yiwu Products', url: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80' }
+        ],
+        originalSliderUrls: [],
+        originalCategoryUrls: []
+      };
+
+      // Core editable copywriting groups
+      const I18N_GROUPS = [
+        {
+          title: '首屏轮播图（3 张）',
+          subtitle: '首页顶部全屏轮播的标题、副标题与按钮文案',
+          fields: [
+            { key: 'slider.s1Title', label: '第 1 张 · 主标题' },
+            { key: 'slider.s1Btn', label: '第 1 张 · 按钮文字' },
+            { key: 'slider.s1Sub', label: '第 1 张 · 副标题', type: 'textarea', full: true },
+            { key: 'slider.s2Title', label: '第 2 张 · 主标题' },
+            { key: 'slider.s2Btn', label: '第 2 张 · 按钮文字' },
+            { key: 'slider.s2Sub', label: '第 2 张 · 副标题', type: 'textarea', full: true },
+            { key: 'slider.s3Title', label: '第 3 张 · 主标题' },
+            { key: 'slider.s3Btn', label: '第 3 张 · 按钮文字' },
+            { key: 'slider.s3Sub', label: '第 3 张 · 副标题', type: 'textarea', full: true }
+          ]
+        },
+        {
+          title: '6 大核心产品品类',
+          subtitle: '首页品类展示板块的名称与描述',
+          fields: [
+            { key: 'categories.title', label: '板块大标题' },
+            { key: 'categories.subtitle', label: '板块副标题' },
+            { key: 'categories.cat1Title', label: '品类 1 名称（围巾）' },
+            { key: 'categories.cat1Desc', label: '品类 1 描述' },
+            { key: 'categories.cat2Title', label: '品类 2 名称（帽子）' },
+            { key: 'categories.cat2Desc', label: '品类 2 描述' },
+            { key: 'categories.cat3Title', label: '品类 3 名称（手套）' },
+            { key: 'categories.cat3Desc', label: '品类 3 描述' },
+            { key: 'categories.cat4Title', label: '品类 4 名称（饰品）' },
+            { key: 'categories.cat4Desc', label: '品类 4 描述' },
+            { key: 'categories.cat5Title', label: '品类 5 名称（玩具）' },
+            { key: 'categories.cat5Desc', label: '品类 5 描述' },
+            { key: 'categories.cat6Title', label: '品类 6 名称（其他）' },
+            { key: 'categories.cat6Desc', label: '品类 6 描述' },
+            { key: 'categories.cat6Cta', label: '品类 6 引导按钮文字' }
+          ]
+        },
+        {
+          title: '佣金阶梯与收费标准',
+          subtitle: '3 档服务方案名称、适用订单与包含内容',
+          fields: [
+            { key: 'pricing.title', label: '收费板块大标题' },
+            { key: 'pricing.subtitle', label: '收费板块副标题' },
+            { key: 'pricing.t1Name', label: '档位 1 名称（免费找货）' },
+            { key: 'pricing.t1Desc', label: '档位 1 适用说明' },
+            { key: 'pricing.t1f1', label: '档位 1 条目 1' },
+            { key: 'pricing.t1f2', label: '档位 1 条目 2' },
+            { key: 'pricing.t1f3', label: '档位 1 条目 3' },
+            { key: 'pricing.t1f4', label: '档位 1 条目 4' },
+            { key: 'pricing.t2Name', label: '档位 2 名称（标准服务）' },
+            { key: 'pricing.t2Desc', label: '档位 2 适用说明' },
+            { key: 'pricing.t2f1', label: '档位 2 条目 1' },
+            { key: 'pricing.t2f2', label: '档位 2 条目 2' },
+            { key: 'pricing.t2f3', label: '档位 2 条目 3' },
+            { key: 'pricing.t2f4', label: '档位 2 条目 4' },
+            { key: 'pricing.t2f5', label: '档位 2 条目 5' },
+            { key: 'pricing.t3Name', label: '档位 3 名称（大客户）' },
+            { key: 'pricing.t3Desc', label: '档位 3 适用说明' },
+            { key: 'pricing.t3f1', label: '档位 3 条目 1' },
+            { key: 'pricing.t3f2', label: '档位 3 条目 2' },
+            { key: 'pricing.t3f3', label: '档位 3 条目 3' },
+            { key: 'pricing.t3f4', label: '档位 3 条目 4' },
+            { key: 'pricing.t3f5', label: '档位 3 条目 5' },
+            { key: 'pricing.btn', label: '方案卡片按钮文字' }
+          ]
+        },
+        {
+          title: '客户评价与口碑',
+          subtitle: '海外买家的真实评价内容与身份信息',
+          fields: [
+            { key: 'why.title', label: '评价板块大标题' },
+            { key: 'why.subtitle', label: '评价板块副标题' },
+            { key: 'why.q1', label: '客户评价 1 内容', type: 'textarea', full: true },
+            { key: 'why.q1Role', label: '客户评价 1 署名/国家', full: true },
+            { key: 'why.q2', label: '客户评价 2 内容', type: 'textarea', full: true },
+            { key: 'why.q2Role', label: '客户评价 2 署名/国家', full: true }
+          ]
+        }
+      ];
+
+      // Helpers
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => document.querySelectorAll(sel);
+
+      function showToast(msg, type = 'info', duration = 4500) {
+        const el = $('#toast');
+        el.textContent = msg;
+        el.className = 'toast show' + (type === 'success' ? ' success' : type === 'error' ? ' error' : '');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => { el.className = 'toast'; }, duration);
+      }
+
+      function markChanged() {
+        state.hasChanges = true;
+        $('#unsavedBadge').classList.add('visible');
+      }
+
+      function clearChanged() {
+        state.hasChanges = false;
+        $('#unsavedBadge').classList.remove('visible');
+      }
+
+      // Try reading current index.html to extract live images & contact info
+      async function loadFromIndexHtml() {
+        try {
+          const res = await fetch('index.html', { cache: 'no-store' });
+          if (!res.ok) return;
+          const html = await res.text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+
+          // Extract email
+          const mailLink = doc.querySelector('a[href^="mailto:"]');
+          if (mailLink) {
+            const email = mailLink.getAttribute('href').replace('mailto:', '').split('?')[0].trim();
+            if (email) {
+              state.contact.email = email;
+              state.originalContact.email = email;
+              $('#cfgEmail').value = email;
+            }
+          }
+
+          // Extract WhatsApp
+          const waLink = doc.querySelector('a[href^="https://wa.me/"]');
+          if (waLink) {
+            const m = waLink.getAttribute('href').match(/wa\.me\/(\d+)/);
+            if (m && m[1]) {
+              state.contact.whatsapp = m[1];
+              state.originalContact.whatsapp = m[1];
+              $('#cfgWhatsapp').value = m[1];
+            }
+          }
+
+          // Extract 3 slide backgrounds
+          const slideBgs = doc.querySelectorAll('.hero-slide .slide-bg');
+          slideBgs.forEach((bg, idx) => {
+            if (idx < state.sliderImages.length) {
+              const style = bg.getAttribute('style') || '';
+              const m = style.match(/url\(['"]?([^'")]+)['"]?\)/);
+              if (m && m[1]) state.sliderImages[idx].url = m[1];
+            }
+          });
+
+          // Extract 6 category images
+          const catImgs = doc.querySelectorAll('.photo-grid .photo-card img');
+          catImgs.forEach((img, idx) => {
+            if (idx < state.categoryImages.length) {
+              const src = img.getAttribute('src');
+              if (src) state.categoryImages[idx].url = src;
+            }
+          });
+        } catch (e) {
+          // Fallback to defaults when opened via file://
+        } finally {
+          state.originalSliderUrls = state.sliderImages.map((i) => i.url);
+          state.originalCategoryUrls = state.categoryImages.map((i) => i.url);
+          renderImageGrids();
+        }
+      }
+
+      // Render I18N Form
+      function renderI18nForm() {
+        const container = $('#i18nFormContainer');
+        const langData = state.translations[state.currentLang] || {};
+        container.innerHTML = '';
+
+        I18N_GROUPS.forEach((group) => {
+          const card = document.createElement('div');
+          card.className = 'card';
+
+          const header = document.createElement('div');
+          header.className = 'card-title';
+          header.innerHTML = `<span>${group.title}</span><span class="card-subtitle">${group.subtitle}</span>`;
+          card.appendChild(header);
+
+          const grid = document.createElement('div');
+          grid.className = 'form-grid';
+
+          group.fields.forEach((f) => {
+            const field = document.createElement('div');
+            field.className = 'field' + (f.full ? ' full' : '');
+
+            const label = document.createElement('label');
+            label.innerHTML = `<span>${f.label}</span><code>${f.key}</code>`;
+            field.appendChild(label);
+
+            const input = document.createElement(f.type === 'textarea' ? 'textarea' : 'input');
+            if (f.type !== 'textarea') input.type = 'text';
+            input.value = langData[f.key] || '';
+            input.addEventListener('input', (e) => {
+              if (!state.translations[state.currentLang]) state.translations[state.currentLang] = {};
+              state.translations[state.currentLang][f.key] = e.target.value;
+              markChanged();
+            });
+            field.appendChild(input);
+            grid.appendChild(field);
+          });
+
+          card.appendChild(grid);
+          container.appendChild(card);
+        });
+      }
+
+      // Render Image Grids
+      function renderImageGrids() {
+        const buildGrid = (el, list) => {
+          el.innerHTML = '';
+          list.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'img-card';
+            card.innerHTML = `
+              <div class="img-preview">
+                <img src="${item.url}" alt="${item.label}" onerror="this.style.opacity='0.3'" onload="this.style.opacity='1'" />
+                <span class="img-badge">${item.label}</span>
+              </div>
+              <div class="img-body">
+                <label>图片 URL / 相对路径</label>
+                <input type="text" value="${item.url}" placeholder="https://... 或 images/xxx.jpg" />
+              </div>
+            `;
+            const input = card.querySelector('input');
+            const img = card.querySelector('img');
+            input.addEventListener('input', (e) => {
+              const val = e.target.value.trim();
+              list[idx].url = val;
+              img.src = val;
+              markChanged();
+            });
+            el.appendChild(card);
+          });
+        };
+
+        buildGrid($('#sliderImgGrid'), state.sliderImages);
+        buildGrid($('#categoryImgGrid'), state.categoryImages);
+      }
+
+      // Sidebar Navigation
+      $$('.nav-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          $$('.nav-item').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const target = btn.dataset.panel;
+          $$('.panel').forEach((p) => p.classList.remove('active'));
+          $(`#panel-${target}`).classList.add('active');
+        });
+      });
+
+      // Language Tabs
+      $$('.lang-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          $$('.lang-tab').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          state.currentLang = tab.dataset.lang;
+          renderI18nForm();
+        });
+      });
+
+      // Basic Contact Inputs
+      $('#cfgBrand').addEventListener('input', (e) => { state.contact.brand = e.target.value.trim(); markChanged(); });
+      $('#cfgEmail').addEventListener('input', (e) => { state.contact.email = e.target.value.trim(); markChanged(); });
+      $('#cfgWhatsapp').addEventListener('input', (e) => { state.contact.whatsapp = e.target.value.replace(/\D/g, ''); markChanged(); });
+
+      // GitHub Settings Modal
+      function getGhConfig() {
+        return {
+          repo: localStorage.getItem('su_gh_repo') || DEFAULT_REPO,
+          branch: localStorage.getItem('su_gh_branch') || DEFAULT_BRANCH,
+          token: localStorage.getItem('su_gh_token') || ''
+        };
+      }
+
+      function updateTokenStatus() {
+        const cfg = getGhConfig();
+        const dot = $('#tokenDot');
+        const txt = $('#tokenStatusText');
+        if (cfg.token) {
+          dot.classList.add('connected');
+          txt.innerHTML = `<span class="status-dot connected" id="tokenDot"></span>已配置 Token（可直接发布）`;
+        } else {
+          dot.classList.remove('connected');
+          txt.innerHTML = `<span class="status-dot" id="tokenDot"></span>未配置 GitHub Token`;
+        }
+      }
+
+      function openSettings() {
+        const cfg = getGhConfig();
+        $('#ghRepo').value = cfg.repo;
+        $('#ghBranch').value = cfg.branch;
+        $('#ghToken').value = cfg.token;
+        $('#settingsModal').classList.add('open');
+      }
+
+      function closeSettings() {
+        $('#settingsModal').classList.remove('open');
+      }
+
+      $('#btnSettings').addEventListener('click', openSettings);
+      $('#closeSettings').addEventListener('click', closeSettings);
+      $('#btnCancelSettings').addEventListener('click', closeSettings);
+      $('#btnSaveSettings').addEventListener('click', () => {
+        localStorage.setItem('su_gh_repo', $('#ghRepo').value.trim() || DEFAULT_REPO);
+        localStorage.setItem('su_gh_branch', $('#ghBranch').value.trim() || DEFAULT_BRANCH);
+        localStorage.setItem('su_gh_token', $('#ghToken').value.trim());
+        updateTokenStatus();
+        closeSettings();
+        showToast('发布设置已保存到本地浏览器', 'success');
+      });
+      $('#btnClearToken').addEventListener('click', () => {
+        localStorage.removeItem('su_gh_token');
+        $('#ghToken').value = '';
+        updateTokenStatus();
+        showToast('已清除本地保存的 Token');
+      });
+
+      // Generate i18n.js content
+      function generateI18nJs() {
+        return 'const TRANSLATIONS = ' + JSON.stringify(state.translations, null, 2) + ';\n';
+      }
+
+      // Backup Download Button
+      $('#btnDownload').addEventListener('click', () => {
+        const content = generateI18nJs();
+        const blob = new Blob([content], { type: 'application/javascript;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'i18n.js';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('已导出 i18n.js，可手动上传至 GitHub 仓库覆盖原文件。', 'success');
+      });
+
+      // UTF-8 safe Base64 helpers for GitHub API
+      function toBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        bytes.forEach((b) => { binary += String.fromCharCode(b); });
+        return btoa(binary);
+      }
+      function fromBase64(b64) {
+        const binary = atob(b64.replace(/\n/g, ''));
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      async function ghGetFile(cfg, path) {
+        const res = await fetch(`https://api.github.com/repos/${cfg.repo}/contents/${path}?ref=${encodeURIComponent(cfg.branch)}`, {
+          headers: {
+            'Authorization': `Bearer ${cfg.token}`,
+            'Accept': 'application/vnd.github+json'
+          }
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(`读取 ${path} 失败 (${res.status}): ${err.message || '请检查 Token 或仓库名'}`);
+        }
+        return res.json();
+      }
+
+      async function ghPutFile(cfg, path, content, sha, message) {
+        const res = await fetch(`https://api.github.com/repos/${cfg.repo}/contents/${path}`, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${cfg.token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            message,
+            content: toBase64(content),
+            sha,
+            branch: cfg.branch
+          })
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(`提交 ${path} 失败 (${res.status}): ${err.message || '权限不足'}`);
+        }
+        return res.json();
+      }
+
+      function hasIndexHtmlChanges() {
+        if (state.contact.brand !== state.originalContact.brand) return true;
+        if (state.contact.email !== state.originalContact.email) return true;
+        if (state.contact.whatsapp !== state.originalContact.whatsapp) return true;
+        if (state.sliderImages.some((item, i) => item.url !== state.originalSliderUrls[i])) return true;
+        if (state.categoryImages.some((item, i) => item.url !== state.originalCategoryUrls[i])) return true;
+        return false;
+      }
+
+      function applyIndexHtmlChanges(html) {
+        let updated = html;
+
+        // Replace email
+        if (state.contact.email && state.contact.email !== state.originalContact.email) {
+          updated = updated.split(state.originalContact.email).join(state.contact.email);
+        }
+
+        // Replace WhatsApp number
+        if (state.contact.whatsapp && state.contact.whatsapp !== state.originalContact.whatsapp) {
+          updated = updated.split(state.originalContact.whatsapp).join(state.contact.whatsapp);
+        }
+
+        // Replace Brand Name
+        if (state.contact.brand && state.contact.brand !== state.originalContact.brand) {
+          updated = updated.split(state.originalContact.brand).join(state.contact.brand);
+        }
+
+        // Replace 3 slide background URLs in order
+        let slideIdx = 0;
+        updated = updated.replace(/(<div class="slide-bg" style="background-image:\s*url\(['"]?)([^'")]+)(['"]?\);"><\/div>)/g, (match, p1, oldUrl, p3) => {
+          const nextUrl = state.sliderImages[slideIdx] ? state.sliderImages[slideIdx].url : oldUrl;
+          slideIdx++;
+          return `${p1}${nextUrl}${p3}`;
+        });
+
+        // Replace 6 category image src URLs by matching their alt attribute
+        state.categoryImages.forEach((cat) => {
+          const escapedAlt = cat.alt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const re = new RegExp(`(<img\\s+src=")([^"]+)("\\s+alt="${escapedAlt}")`, 'g');
+          updated = updated.replace(re, `$1${cat.url}$3`);
+        });
+
+        return updated;
+      }
+
+      // One-Click Publish
+      $('#btnPublish').addEventListener('click', async () => {
+        const cfg = getGhConfig();
+        if (!cfg.token) {
+          openSettings();
+          showToast('请先填写 GitHub Personal Access Token 再一键发布', 'error');
+          return;
+        }
+
+        const btn = $('#btnPublish');
+        const originalText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '⏳ 正在发布到 GitHub...';
+
+        try {
+          const timestamp = new Date().toLocaleString('zh-CN', { hour12: false });
+
+          // 1. Update i18n.js
+          const i18nFile = await ghGetFile(cfg, 'i18n.js');
+          const newI18n = generateI18nJs();
+          await ghPutFile(cfg, 'i18n.js', newI18n, i18nFile.sha, `chore(admin): update i18n.js (${timestamp})`);
+
+          // 2. Update index.html if contact info or images changed
+          if (hasIndexHtmlChanges()) {
+            const indexFile = await ghGetFile(cfg, 'index.html');
+            const currentHtml = fromBase64(indexFile.content);
+            const newHtml = applyIndexHtmlChanges(currentHtml);
+            if (newHtml !== currentHtml) {
+              await ghPutFile(cfg, 'index.html', newHtml, indexFile.sha, `chore(admin): update index.html (${timestamp})`);
+            }
+
+            // Also sync email / WhatsApp in main.js if changed
+            if (state.contact.email !== state.originalContact.email || state.contact.whatsapp !== state.originalContact.whatsapp) {
+              const mainFile = await ghGetFile(cfg, 'main.js');
+              let mainJs = fromBase64(mainFile.content);
+              if (state.contact.email !== state.originalContact.email) {
+                mainJs = mainJs.split(state.originalContact.email).join(state.contact.email);
+              }
+              if (state.contact.whatsapp !== state.originalContact.whatsapp) {
+                mainJs = mainJs.split(state.originalContact.whatsapp).join(state.contact.whatsapp);
+              }
+              await ghPutFile(cfg, 'main.js', mainJs, mainFile.sha, `chore(admin): update contact in main.js (${timestamp})`);
+            }
+
+            // Refresh baseline
+            state.originalContact = { ...state.contact };
+            state.originalSliderUrls = state.sliderImages.map((i) => i.url);
+            state.originalCategoryUrls = state.categoryImages.map((i) => i.url);
+          }
+
+          clearChanged();
+          showToast('✅ 发布成功！约 1 分钟后 https://sharingunic.com 将自动更新上线。', 'success', 6500);
+        } catch (err) {
+          console.error(err);
+          showToast('❌ 发布失败：' + err.message, 'error', 7000);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = originalText;
+        }
+      });
+
+      // Init
+      updateTokenStatus();
+      renderI18nForm();
+      loadFromIndexHtml();
+    })();
+  </script>
+</body>
+</html>
