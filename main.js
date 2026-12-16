@@ -191,3 +191,15 @@
     yearEl.textContent = new Date().getFullYear();
   }
 })();
+
+// Product gallery thumbnails
+document.querySelectorAll('.product-card').forEach((card) => {
+  const main = card.querySelector('.pd-main');
+  card.querySelectorAll('.pd-thumb').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      main.src = btn.dataset.src;
+      card.querySelectorAll('.pd-thumb').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+});

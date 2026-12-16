@@ -1025,3 +1025,30 @@ a.contact-item:hover { border-color: var(--primary); }
     font-size: 13px;
   }
 }
+
+/* ===== New Arrivals / Featured Products ===== */
+.product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 36px; }
+.product-card { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px rgba(29,99,184,.08); display: flex; flex-direction: column; transition: transform .3s, box-shadow .3s; }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(29,99,184,.14); }
+.pd-gallery { position: relative; background: #f5f8fc; }
+.pd-main { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; transition: opacity .25s; }
+.pd-badge { position: absolute; top: 14px; left: 14px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 5px 12px; border-radius: 999px; }
+.pd-thumbs { display: flex; gap: 8px; padding: 10px 12px; overflow-x: auto; background: #fff; }
+.pd-thumb { flex: 0 0 62px; height: 62px; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer; background: #f5f8fc; }
+.pd-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pd-thumb.active, .pd-thumb:hover { border-color: var(--primary); }
+.pd-info { padding: 22px 24px 26px; display: flex; flex-direction: column; flex: 1; }
+.pd-sku { font-size: 12px; color: var(--primary); font-weight: 700; letter-spacing: .1em; }
+.pd-info h3 { margin: 6px 0 10px; font-size: 21px; }
+.pd-desc { color: #5b6b80; font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
+.pd-specs { list-style: none; padding: 0; margin: 0 0 20px; border-top: 1px solid #edf1f6; }
+.pd-specs li { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid #edf1f6; font-size: 14px; }
+.pd-specs b { flex: 0 0 110px; color: #1f2d3d; font-weight: 600; }
+.pd-specs span { color: #5b6b80; }
+.pd-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: auto; }
+.pd-note { margin-top: 22px; font-size: 13px; color: #7a889a; text-align: center; }
+@media (max-width: 860px) {
+  .product-grid { grid-template-columns: 1fr; gap: 22px; }
+  .pd-specs b { flex-basis: 96px; }
+  .pd-info { padding: 18px 18px 22px; }
+}
