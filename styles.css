@@ -1052,3 +1052,6 @@ a.contact-item:hover { border-color: var(--primary); }
   .pd-specs b { flex-basis: 96px; }
   .pd-info { padding: 18px 18px 22px; }
 }
+.product-grid-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1080px) { .product-grid-3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) { .product-grid-3 { grid-template-columns: 1fr; } }
