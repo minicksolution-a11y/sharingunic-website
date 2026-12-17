@@ -203,3 +203,56 @@ document.querySelectorAll('.product-card').forEach((card) => {
     });
   });
 });
+
+// Products dropdown mobile toggle + Catalog page category filtering
+(function () {
+  const dropdown = document.querySelector('.nav-dropdown');
+  const trigger = dropdown && dropdown.querySelector('.nav-dropdown-trigger');
+  if (dropdown && trigger) {
+    trigger.addEventListener('click', (e) => {
+      if (window.innerWidth <= 860) {
+        e.preventDefault();
+        dropdown.classList.toggle('open');
+        trigger.setAttribute('aria-expanded', dropdown.classList.contains('open'));
+      }
+    });
+  }
+
+  // Keep header always-scrolled on products.html
+  const header = document.getElementById('header');
+  if (header && header.classList.contains('always-scrolled')) {
+    header.classList.add('scrolled');
+    window.addEventListener('scroll', () => header.classList.add('scrolled'));
+  }
+
+  // Catalog filter bar on products.html
+  const filterBar = document.querySelector('.catalog-filter-bar');
+  const grid = document.getElementById('catalogGrid');
+  if (filterBar && grid) {
+    const pills = filterBar.querySelectorAll('.filter-pill');
+    const cards = grid.querySelectorAll('.product-card');
+
+    function applyFilter(cat) {
+      const target = cat || 'all';
+      pills.forEach((p) => p.classList.toggle('active', p.dataset.filter === target));
+      cards.forEach((c) => {
+        const show = target === 'all' || c.dataset.category === target;
+        c.classList.toggle('is-hidden', !show);
+      });
+    }
+
+    pills.forEach((p) => {
+      p.addEventListener('click', () => {
+        const cat = p.dataset.filter;
+        applyFilter(cat);
+        const url = new URL(window.location.href);
+        if (cat === 'all') url.searchParams.delete('cat');
+        else url.searchParams.set('cat', cat);
+        window.history.replaceState({}, '', url);
+      });
+    });
+
+    const initialCat = new URLSearchParams(window.location.search).get('cat');
+    if (initialCat) applyFilter(initialCat);
+  }
+})();
