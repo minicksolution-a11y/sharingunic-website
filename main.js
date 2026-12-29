@@ -29,6 +29,12 @@
         el.textContent = dict[key];
       }
     });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (dict[key]) {
+        el.setAttribute('placeholder', dict[key]);
+      }
+    });
 
     const labelEl = document.getElementById('currentLangLabel');
     const flagEl = document.getElementById('currentLangFlag');
@@ -225,34 +231,73 @@ document.querySelectorAll('.product-card').forEach((card) => {
     window.addEventListener('scroll', () => header.classList.add('scrolled'));
   }
 
-  // Catalog filter bar on products.html
+  // Catalog filter bar + real-time search + Load More pagination on products.html
   const filterBar = document.querySelector('.catalog-filter-bar');
   const grid = document.getElementById('catalogGrid');
   if (filterBar && grid) {
     const pills = filterBar.querySelectorAll('.filter-pill');
-    const cards = grid.querySelectorAll('.product-card');
+    const cards = Array.from(grid.querySelectorAll('.product-card'));
+    const searchInput = document.getElementById('catalogSearch');
+    const resultCount = document.getElementById('catalogResultCount');
+    const emptyEl = document.getElementById('catalogEmpty');
+    const loadMoreWrap = document.getElementById('loadMoreWrap');
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    const PAGE_SIZE = 24;
 
-    function applyFilter(cat) {
-      const target = cat || 'all';
-      pills.forEach((p) => p.classList.toggle('active', p.dataset.filter === target));
-      cards.forEach((c) => {
-        const show = target === 'all' || c.dataset.category === target;
-        c.classList.toggle('is-hidden', !show);
+    let currentCat = new URLSearchParams(window.location.search).get('cat') || 'all';
+    let currentQuery = '';
+    let visibleLimit = PAGE_SIZE;
+
+    function renderCatalog() {
+      const q = currentQuery.trim().toLowerCase();
+      pills.forEach((p) => p.classList.toggle('active', p.dataset.filter === currentCat));
+
+      const matched = cards.filter((c) => {
+        const catOk = currentCat === 'all' || c.dataset.category === currentCat;
+        if (!catOk) return false;
+        if (!q) return true;
+        return c.textContent.toLowerCase().includes(q);
       });
+
+      const showSet = new Set(matched.slice(0, visibleLimit));
+      cards.forEach((c) => c.classList.toggle('is-hidden', !showSet.has(c)));
+
+      if (resultCount) {
+        resultCount.textContent = matched.length > 0
+          ? `${Math.min(visibleLimit, matched.length)} / ${matched.length}`
+          : '0';
+      }
+      if (emptyEl) emptyEl.classList.toggle('is-hidden', matched.length > 0);
+      if (loadMoreWrap) loadMoreWrap.classList.toggle('is-hidden', matched.length <= visibleLimit);
     }
 
     pills.forEach((p) => {
       p.addEventListener('click', () => {
-        const cat = p.dataset.filter;
-        applyFilter(cat);
+        currentCat = p.dataset.filter;
+        visibleLimit = PAGE_SIZE;
+        renderCatalog();
         const url = new URL(window.location.href);
-        if (cat === 'all') url.searchParams.delete('cat');
-        else url.searchParams.set('cat', cat);
+        if (currentCat === 'all') url.searchParams.delete('cat');
+        else url.searchParams.set('cat', currentCat);
         window.history.replaceState({}, '', url);
       });
     });
 
-    const initialCat = new URLSearchParams(window.location.search).get('cat');
-    if (initialCat) applyFilter(initialCat);
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        currentQuery = searchInput.value;
+        visibleLimit = PAGE_SIZE;
+        renderCatalog();
+      });
+    }
+
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener('click', () => {
+        visibleLimit += PAGE_SIZE;
+        renderCatalog();
+      });
+    }
+
+    renderCatalog();
   }
 })();
