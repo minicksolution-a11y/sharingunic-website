@@ -247,6 +247,12 @@ document.querySelectorAll('.product-card').forEach((card) => {
     let currentCat = new URLSearchParams(window.location.search).get('cat') || 'all';
     let currentQuery = '';
     let visibleLimit = PAGE_SIZE;
+    // A product linked from the catalogue may be beyond the first page.
+    const linkedCard = document.getElementById(window.location.hash.slice(1));
+    if (linkedCard && cards.includes(linkedCard)) {
+      const position = cards.filter(c => currentCat === 'all' || c.dataset.category === currentCat).indexOf(linkedCard);
+      if (position >= PAGE_SIZE) visibleLimit = (Math.floor(position / PAGE_SIZE) + 1) * PAGE_SIZE;
+    }
 
     function renderCatalog() {
       const q = currentQuery.trim().toLowerCase();
@@ -277,6 +283,7 @@ document.querySelectorAll('.product-card').forEach((card) => {
         visibleLimit = PAGE_SIZE;
         renderCatalog();
         const url = new URL(window.location.href);
+        if (linkedCard && cards.includes(linkedCard)) url.hash = '';
         if (currentCat === 'all') url.searchParams.delete('cat');
         else url.searchParams.set('cat', currentCat);
         window.history.replaceState({}, '', url);
